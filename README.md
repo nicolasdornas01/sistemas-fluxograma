@@ -4,6 +4,8 @@
 - `src/CompraOnline.java`: exercicio 2, compra online
 - `src/AgendamentoMedico.java`: exercicio 3, agendamento medico
 - `src/Estacionamento.java`: exercicio 4, estacionamento
+- `src/Delivery.java`: exercicio 5, delivery de restaurante ([diagrama, regras e requisitos](docs/exercicio5-delivery.md))
+- `src/ReservaHotel.java`: exercicio 6, reserva de hotel ([diagrama, regras e requisitos](docs/exercicio6-hotel.md))
 
 ## Exercicio 1 - Biblioteca
 
