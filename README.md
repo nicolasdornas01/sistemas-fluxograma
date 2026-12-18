@@ -2,6 +2,8 @@
 
 - `src/Biblioteca.java`: exercicio 1, emprestimo de livros
 - `src/CompraOnline.java`: exercicio 2, compra online
+- `src/AgendamentoMedico.java`: exercicio 3, agendamento medico
+- `src/Estacionamento.java`: exercicio 4, estacionamento
 
 ## Exercicio 1 - Biblioteca
 
@@ -52,6 +54,58 @@ flowchart TD
     M --> N[/Compra realizada com sucesso./]
     J --> Z([Fim])
     N --> Z
+```
+
+## Exercicio 3 - Agendamento medico
+
+CPFs cadastrados para teste: 11111111111 e 22222222222. Cardiologia tem 08:00 e 10:00 livres (09:00 ocupado), Pediatria e Dermatologia estao sem horario.
+
+```mermaid
+flowchart TD
+    A([Inicio]) --> B[/Informar CPF, nome e especialidade/]
+    B --> C{Paciente cadastrado?}
+    C -- Nao --> D[/Paciente não cadastrado./]
+    C -- Sim --> E{Tem horario livre na especialidade?}
+    E -- Nao --> F[/Não há horários disponíveis./]
+    E -- Sim --> G[/Mostrar horarios livres/]
+    G --> H[/Paciente escolhe o horario/]
+    H --> I{Horario ainda disponivel?}
+    I -- Nao --> J[/Horário indisponível./]
+    I -- Sim --> K[Registrar consulta]
+    K --> L[Enviar confirmacao]
+    L --> M[/Consulta agendada com sucesso./]
+    D --> Z([Fim])
+    F --> Z
+    J --> Z
+    M --> Z
+```
+
+## Exercicio 4 - Estacionamento
+
+O estacionamento tem 5 vagas e comeca com 4 ocupadas. Para testar o "Estacionamento lotado.", e so mudar `vagasOcupadas` para 5. Pagamento em dinheiro ou pix sempre aprova; no cartao, aprova se tiver 16 digitos.
+
+Cobranca: ate 1 hora R$ 10,00. Acima disso, R$ 5,00 por hora adicional (hora comecada conta como hora inteira).
+
+```mermaid
+flowchart TD
+    A([Inicio]) --> B[/Informar placa e tipo do veiculo/]
+    B --> C{Tem vaga?}
+    C -- Nao --> D[/Estacionamento lotado./]
+    C -- Sim --> E[Registrar entrada: horario, placa e tipo]
+    E --> F[/Na saida, informar a placa/]
+    F --> G[Calcular tempo estacionado]
+    G --> H{Passou de 1 hora?}
+    H -- Nao --> I[Valor = R$ 10]
+    H -- Sim --> J[Valor = R$ 10 + R$ 5 por hora adicional]
+    I --> K[/Informar forma de pagamento/]
+    J --> K
+    K --> L{Pagamento aprovado?}
+    L -- Nao --> M[/Pagamento não autorizado./]
+    L -- Sim --> N[Registrar pagamento]
+    N --> O[/Saída liberada./]
+    D --> Z([Fim])
+    M --> Z
+    O --> Z
 ```
 
 ## Desafio extra
